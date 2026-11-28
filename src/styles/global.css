@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..500;1,8..60,400..500&family=Geist+Mono:wght@100..900&family=Nanum+Pen+Script&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -14,7 +12,6 @@
   }
 }
 
-/* Unified text selection (Cool Teal/Cyan complementary to pink) */
 ::selection,
 *::selection {
   background-color: var(--selection-bg) !important;
@@ -24,9 +21,8 @@
 
 @layer base {
   :root {
-    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-serif: "Source Serif 4", "Charter", Georgia, serif;
-    --font-mono: "Geist Mono", monospace;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --font-active: var(--font-serif);
     --font-size-base: 16px;
     --line-height-base: 1.546875;
@@ -34,12 +30,10 @@
     --font-features-base: normal;
 
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --duration-fast: 120ms;
     --duration-base: 150ms;
-    --duration-moderate: 200ms;
 
-    /* Two colors only: Primary text/links and Secondary/headers */
+    /* Default light palette */
     --bg-color: #ffffff;
     --text-color: #000000;
     --text-muted: #737373;
@@ -47,28 +41,11 @@
     --card-bg: rgba(0, 0, 0, 0.02);
     --underline-color: #737373;
     --underline-color-hover: #000000;
-
-    /* Subtle Neutral Selection */
     --selection-bg: #e5e5e5;
     --selection-fg: #000000;
   }
 
-  html.dark {
-    /* Sleek Deep Dark Theme - Two colors only */
-    --bg-color: #111113;
-    --text-color: #ffffff;
-    --text-muted: #a3a3a3;
-    --border-color: #262626;
-    --card-bg: rgba(255, 255, 255, 0.03);
-    --underline-color: #a3a3a3;
-    --underline-color-hover: #ffffff;
-
-    /* Subtle Neutral Selection */
-    --selection-bg: #262626;
-    --selection-fg: #ffffff;
-  }
-
-  /* Vibrant 2-color palettes (cycled via navbar dot) */
+  /* Vibrant 2-color palettes (cycled via navbar square) */
   html[data-palette="cobalt"] {
     --bg-color: #1648ff;
     --text-color: #ffffff;
@@ -142,8 +119,11 @@
 
   body {
     min-height: 100%;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
   }
 
   body.index-body {
@@ -155,7 +135,7 @@
     margin: 0 !important;
   }
 
-  /* Enforce strictly ONE text size and ONE font weight (400) across the entire site */
+  /* Unified typography across the site */
   body,
   h1,
   h2,
@@ -190,37 +170,16 @@
     font-feature-settings: var(--font-features-base);
   }
 
-  /* On mobile iOS displays, prevent variable fonts from rendering as hairlines */
   @media screen and (max-width: 640px) {
     body {
       -webkit-font-smoothing: subpixel-antialiased;
     }
   }
 
-  /* Brand title: clean standard font */
-  .header-brand,
-  a.header-brand,
-  .sidebar-brand,
-  a.sidebar-brand {
-    font-family: var(--font-active) !important;
-    font-size: var(--font-size-base) !important;
-    font-weight: 400 !important;
-    line-height: var(--line-height-base) !important;
-    letter-spacing: var(--letter-spacing-base) !important;
-    color: var(--text-color) !important;
-    text-decoration: none !important;
-    background-image: none !important;
-    display: inline-block;
-    cursor: pointer;
-  }
-
-  /* Article and Page titles: pure primary text */
   h1 {
     color: var(--text-color) !important;
-    font-weight: 400 !important;
   }
 
-  /* Secondary headings and metadata: muted grey */
   h2,
   h3,
   h4,
@@ -229,27 +188,19 @@
   .section-heading,
   .secondary-text {
     color: var(--text-muted) !important;
-    font-weight: 400 !important;
   }
 
-  /* Main page: content prose text pure black/white */
   .index-content p,
   .index-content span {
     color: var(--text-color) !important;
   }
 
-  /* Universal link & button defaults */
-  a, button {
+  a,
+  button {
     -webkit-tap-highlight-color: transparent;
   }
 
-  html, body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
-  }
-
-  /* Content & editorial links: crisp subtle 1px solid underline */
+  /* Inline content links */
   article a,
   .prose a,
   main p a,
@@ -276,201 +227,73 @@
     .inline-copy-btn:hover,
     .project-link:hover,
     .bookmark-section a:hover {
-      font-style: normal !important;
       text-decoration-color: var(--underline-color-hover) !important;
     }
   }
 
-  /* Elements with NO underlines */
+  /* Navigation & list links (no underlines) */
   header a,
   header button,
-  .header-brand,
-  .header-nav-link,
-  .theme-toggle-btn,
-  .filter-link,
+  .sidebar-brand,
+  .sidebar-link,
+  .list-link,
   .writing-link,
   .other-link,
-  .no-underline {
+  .filter-link,
+  .no-underline,
+  .footnote-back,
+  a[href^="#fn"],
+  .footnotes a {
     text-decoration: none !important;
     background-image: none !important;
-    padding-bottom: 0 !important;
   }
 
-  /* Navbar & Theme toggle: muted grey, turn black on hover */
-  .header-nav-link,
-  #theme-toggle,
-  .theme-toggle-btn,
-  .theme-toggle-label {
+  .sidebar-brand {
+    color: var(--text-color) !important;
+    display: inline-block;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .sidebar-link,
+  .list-link,
+  .writing-link,
+  .other-link,
+  .filter-link {
     color: var(--text-muted) !important;
     background: transparent !important;
     border: none !important;
     padding: 0 !important;
     margin: 0 !important;
     cursor: pointer !important;
-    text-decoration: none !important;
-    background-image: none !important;
-    transition: color 150ms ease !important;
-    font-size: var(--font-size-base) !important;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .header-nav-link:hover,
-    #theme-toggle:hover,
-    #theme-toggle:hover .theme-toggle-label,
-    .theme-toggle-btn:hover,
-    .theme-toggle-btn:hover .theme-toggle-label {
-      color: var(--text-color) !important;
-    }
-  }
-
-  .header-nav-link.active {
-    color: var(--text-color) !important;
-    font-weight: 400 !important;
-  }
-
-  /* Writing and Other lists: grey, turns black on hover */
-  .writing-link,
-  .other-link {
-    color: var(--text-muted) !important;
-    text-decoration: none !important;
-    background-image: none !important;
-    transition: color 150ms ease !important;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .writing-link:hover,
-    .other-link:hover {
-      color: var(--text-color) !important;
-    }
-  }
-
-  /* Explicit no-highlight overrides for brand, header, sidebar & menu links */
-  header a,
-  header a:hover,
-  #menu-overlay a,
-  #menu-overlay a:hover,
-  #menu-overlay button,
-  #menu-overlay button:hover,
-  .no-underline,
-  .no-underline:hover,
-  .mo-link,
-  .mo-link:hover,
-  .nav-brand,
-  .nav-brand:hover,
-  .sidebar-brand,
-  .sidebar-brand:hover,
-  .sidebar-link,
-  .sidebar-link:hover,
-  .list-link,
-  .list-link:hover,
-  .mobile-nav-link,
-  .mobile-nav-link:hover,
-  .pill-link,
-  .pill-link:hover,
-  .filter-link,
-  .filter-link:hover,
-  .footnote-back,
-  .footnote-back:hover,
-  a[href^="#fn"],
-  .footnotes a,
-  .footnotes a:hover,
-  .hub-nav-link,
-  .hub-nav-link:hover,
-  .flow-gradient,
-  .flow-gradient:hover {
-    text-decoration: none !important;
-    background: transparent !important;
-    background-color: transparent !important;
-    background-image: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border-radius: 0 !important;
-  }
-
-  /* Main page: keep links full-width */
-  .index-page .hub-nav-link {
-    display: flex;
-    width: 100%;
-    max-width: 100%;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    text-decoration: none !important;
-    background-image: none !important;
-  }
-  .index-page .hub-nav-link .hub-nav-label {
-    min-width: 0;
-  }
-  header a {
-    text-decoration: none !important;
-    background-image: none !important;
-  }
-  .sidebar-brand,
-  .nav-brand.home-title {
-    font-family: var(--font-active) !important;
-    font-size: var(--font-size-base) !important;
-    font-weight: 400 !important;
-    letter-spacing: var(--letter-spacing-base) !important;
-    color: var(--text-color) !important;
-    text-decoration: none !important;
-    background-image: none !important;
-    line-height: var(--line-height-base) !important;
-    display: inline-block;
-    cursor: pointer;
-    margin-top: 0;
-    padding-top: 0;
-    touch-action: manipulation;
-  }
-
-  .sidebar-link,
-  .list-link {
-    font-family: var(--font-active) !important;
-    font-size: var(--font-size-base) !important;
-    font-weight: 400 !important;
-    letter-spacing: var(--letter-spacing-base) !important;
-    color: var(--text-muted) !important;
-    text-decoration: none !important;
-    background-image: none !important;
-    line-height: var(--line-height-base) !important;
-    display: inline-block;
-    background: transparent;
-    border: none;
-    padding: 0;
-    cursor: pointer;
     text-align: left;
     transition: color var(--duration-fast) var(--ease-out) !important;
     touch-action: manipulation;
   }
+
   .sidebar-link {
     display: block;
   }
 
   .sidebar-link.active,
-  .list-link.active {
+  .list-link.active,
+  .filter-link.is-active {
     color: var(--text-color) !important;
-    font-weight: 400 !important;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .sidebar-link:hover,
-    .list-link:hover {
+    .list-link:hover,
+    .writing-link:hover,
+    .other-link:hover,
+    .filter-link:hover {
       color: var(--text-color) !important;
     }
   }
 
-  .font-handwritten {
-    font-family: 'Nanum Pen Script', 'Water Brush', 'Caveat', cursive;
-    font-size: 1.8rem;
-    line-height: 1.2;
-    font-weight: normal;
-    letter-spacing: 0.01em;
-  }
-
-  /* Section headings */
-  .section-heading {
-    font-size: var(--font-size-base) !important;
-    font-weight: 400 !important;
+  .filter-sep {
     color: var(--text-muted) !important;
+    user-select: none;
   }
 
   hr {
@@ -488,42 +311,33 @@
     p {
       margin-top: 1rem;
       margin-bottom: 1rem;
-      font-size: var(--font-size-base) !important;
-      line-height: var(--line-height-base) !important;
     }
-    h1, h2, h3, h4, h5, h6 {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
       margin-top: 1.5rem;
       margin-bottom: 1rem;
-      font-size: var(--font-size-base) !important;
-      font-weight: 400 !important;
-      line-height: var(--line-height-base) !important;
       color: var(--text-muted) !important;
     }
     :not(pre) > code {
       @apply whitespace-nowrap rounded px-1 py-0.5 font-mono;
-      font-size: var(--font-size-base) !important;
       background-color: var(--card-bg);
       color: inherit;
       border: 1px solid var(--border-color);
     }
-
     pre:has(code) {
       @apply my-4 max-h-[600px] overflow-auto rounded p-4 font-mono;
-      font-size: var(--font-size-base) !important;
       border: 1px solid var(--border-color);
       background-color: var(--card-bg);
     }
-
-    img {
-      @apply my-4 rounded;
-      border: 1px solid var(--border-color);
-    }
-
+    img,
     video {
       @apply my-4 rounded;
       border: 1px solid var(--border-color);
     }
-
     blockquote {
       @apply my-4 pl-4;
       border-left: 2px solid var(--border-color);
@@ -531,10 +345,9 @@
     }
     table {
       @apply my-4 w-full table-auto border-collapse;
-      font-size: var(--font-size-base) !important;
     }
     th {
-      @apply p-4 text-left font-medium;
+      @apply p-4 text-left;
       border-bottom: 1px solid var(--border-color);
       color: var(--text-muted) !important;
     }
@@ -551,7 +364,6 @@
     }
     kbd {
       @apply rounded px-1 py-0.5 font-mono;
-      font-size: var(--font-size-base) !important;
       border: 1px solid var(--border-color);
       background-color: var(--card-bg);
     }
@@ -566,13 +378,10 @@
   .footnotes {
     margin-top: 3rem;
     padding-top: 2rem;
-    font-size: var(--font-size-base) !important;
     color: var(--text-muted) !important;
   }
   article .footnotes::before,
-  .footnotes::before {
-    display: none;
-  }
+  .footnotes::before,
   article .footnotes h2,
   .footnotes h2 {
     display: none;
@@ -586,15 +395,6 @@
   article .footnotes li,
   .footnotes li {
     margin-bottom: 0.5rem;
-    font-size: var(--font-size-base) !important;
-    line-height: var(--line-height-base) !important;
-  }
-  article .footnotes a,
-  .footnotes a {
-    color: var(--text-color) !important;
-    text-decoration: underline !important;
-    text-decoration-color: var(--text-muted) !important;
-    text-underline-offset: 3.5px !important;
   }
   article sup a,
   sup a {
@@ -607,7 +407,7 @@
   }
 }
 
-/* Notes section - secondary/muted styling */
+/* Notes section in writing posts */
 .notes-separator,
 .notes-separator ~ *,
 .notes-section {
@@ -616,159 +416,11 @@
 }
 
 .notes-section a {
-  color: var(--link-color) !important;
-}
-
-/* Mobile menu overlay theme styling (legacy overlay removed) */
-#menu-overlay {
-  display: none !important;
-}
-
-/* Universal unified filter link styles */
-.filter-link {
-  color: var(--text-muted) !important;
-  opacity: 1 !important;
-  font-weight: 400 !important;
-  background: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-  cursor: pointer !important;
-  text-decoration: none !important;
-  transition: color var(--duration-fast) var(--ease-out) !important;
-}
-
-.filter-link:hover,
-.filter-link.is-active {
-  color: var(--text-color) !important;
-  opacity: 1 !important;
-}
-
-.filter-sep {
-  color: var(--text-muted) !important;
-  opacity: 1 !important;
-  user-select: none;
-}
-.notes-section a {
   color: inherit;
 }
 
-/* Command menu scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #71717a;
-  border-radius: 4px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #52525b;
-}
-html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #52525b;
-}
-html.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
-}
-
-
-a[href^="#fn"],
-.footnote-back,
-.footnotes a {
-  text-decoration: none !important;
-}
-
-
-
-/* Shared styles for flowing gradient on hover */
-.flow-gradient {
-  position: relative;
-  display: inline-block;
-  color: inherit;
-}
-.flow-gradient::before {
-  content: attr(data-text);
-  position: absolute;
-  left: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(
-    90deg,
-    #ff6b6b 0%,
-    #f8e71c 22%,
-    #7bed9f 44%,
-    #4facfe 66%,
-    #a29bfe 88%
-  );
-  background-size: 400% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--duration-moderate) var(--ease-out);
-  white-space: nowrap;
-}
-.flow-gradient::before {
-  animation: flow 12s linear infinite;
-}
-.flow-gradient:hover::before {
-  opacity: 1;
-}
-@keyframes flow {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: 100% 50%;
-  }
-}
-
-/* Shared marquee wrapper styles (used inline in some pages) */
-.thank-wrap {
-  position: relative;
-  display: inline-block;
-}
-.thank-wrap .marquee {
-  position: absolute;
-  left: 50%;
-  top: -6px;
-  transform: translateX(-50%) translateY(-6px);
-  width: 220px;
-  height: 48px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  opacity: 0;
-  transition:
-    opacity var(--duration-base) ease,
-    transform var(--duration-base) ease;
-}
-.thank-wrap:hover .marquee {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-.marquee-svg {
-  display: block;
-}
-
-/* Instant View Transitions - zero fade animation, zero delay, zero layout shift */
+/* Instant View Transitions - zero fade animation, zero delay */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none !important;
 }
-
-
-
-
-
-
-
-
-
-
