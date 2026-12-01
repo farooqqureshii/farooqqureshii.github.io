@@ -108,11 +108,10 @@
 
   html {
     font-size: 15px !important;
-    overflow-y: scroll;
-    scrollbar-gutter: stable;
     background-color: var(--bg-color);
     color: var(--text-color);
     height: 100%;
+    scrollbar-color: var(--text-muted) transparent;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
