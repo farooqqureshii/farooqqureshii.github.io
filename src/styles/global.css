@@ -292,6 +292,19 @@
     }
   }
 
+  /* Dim sibling links on hover in /writing, /projects, and /other lists */
+  @media (hover: hover) and (pointer: fine) {
+    .writing-link,
+    .other-link {
+      transition: color var(--duration-fast) var(--ease-out), opacity 220ms var(--ease-out) !important;
+    }
+
+    main > div:has(.writing-link:hover) .writing-link:not(:hover),
+    main > nav:has(.other-link:hover) .other-link:not(:hover) {
+      opacity: 0.42;
+    }
+  }
+
   .filter-sep {
     color: var(--text-muted) !important;
     user-select: none;
