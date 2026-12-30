@@ -48,6 +48,7 @@ const path = Astro.url.pathname;
   }
 
   :global(.palette-chip) {
+    position: relative;
     width: 14px;
     height: 14px;
     border-radius: 0;
@@ -56,6 +57,12 @@ const path = Astro.url.pathname;
     border: none;
     cursor: pointer;
     touch-action: manipulation;
+  }
+
+  :global(.palette-chip::after) {
+    content: "";
+    position: absolute;
+    inset: -3px;
   }
 
   :global(.palette-chip[data-palette-id=""]) {
