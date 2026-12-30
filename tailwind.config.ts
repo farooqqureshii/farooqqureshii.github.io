@@ -9,6 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
+        sans: ["'Switzer'", "-apple-system", "BlinkMacSystemFont", "'Helvetica Neue'", "Helvetica", "Arial", ...defaultTheme.fontFamily.sans],
         serif: ["'Source Serif 4'", "'Charter'", "Georgia", ...defaultTheme.fontFamily.serif],
         mono: [...defaultTheme.fontFamily.mono],
       },

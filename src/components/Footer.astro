@@ -1,0 +1,52 @@
+---
+const PALETTES = [
+  { id: "", label: "White" },
+  { id: "cobalt", label: "Cobalt" },
+  { id: "forest", label: "Forest" },
+  { id: "pink", label: "Pink" },
+  { id: "marigold", label: "Marigold" },
+  { id: "tangerine", label: "Tangerine" },
+];
+
+interface Props {
+  meta?: string;
+}
+
+const { meta } = Astro.props;
+---
+
+<footer class="frame-bottom w-full flex items-center justify-between gap-4 select-none">
+  <div class="palette-strip" role="group" aria-label="Color palette">
+    {
+      PALETTES.map((p) => (
+        <button
+          type="button"
+          class="palette-chip"
+          data-palette-id={p.id}
+          aria-label={`Switch to ${p.label} palette`}
+          title={p.label}
+        />
+      ))
+    }
+  </div>
+
+  <div class="frame-meta">
+    {
+      meta ? (
+        <span>{meta}</span>
+      ) : (
+        <a href="mailto:farooq.qureshi@outlook.com" class="sidebar-link active">Email</a>
+      )
+    }
+  </div>
+</footer>
+
+<style>
+  .frame-bottom {
+    position: relative;
+    z-index: 10;
+  }
+  .frame-meta {
+    line-height: 1;
+  }
+</style>

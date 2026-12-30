@@ -21,12 +21,12 @@
 
 @layer base {
   :root {
-    --font-serif: "Source Serif 4", "Charter", Georgia, serif;
+    --font-sans: "Switzer", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    --font-active: var(--font-serif);
-    --font-size-base: 16px;
-    --line-height-base: 1.546875;
-    --letter-spacing-base: -0.005em;
+    --font-active: var(--font-sans);
+    --font-size-base: 15.5px;
+    --line-height-base: 1.56;
+    --letter-spacing-base: -0.008em;
     --font-features-base: normal;
 
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -39,7 +39,7 @@
     --text-muted: #737373;
     --border-color: #e5e5e5;
     --card-bg: rgba(0, 0, 0, 0.02);
-    --underline-color: #737373;
+    --underline-color: rgba(0, 0, 0, 0.32);
     --underline-color-hover: #000000;
     --selection-bg: #e5e5e5;
     --selection-fg: #000000;
@@ -52,7 +52,7 @@
     --text-muted: rgba(255, 255, 255, 0.68);
     --border-color: rgba(255, 255, 255, 0.22);
     --card-bg: rgba(255, 255, 255, 0.06);
-    --underline-color: rgba(255, 255, 255, 0.55);
+    --underline-color: rgba(255, 255, 255, 0.36);
     --underline-color-hover: #ffffff;
     --selection-bg: #ffffff;
     --selection-fg: #1648ff;
@@ -64,7 +64,7 @@
     --text-muted: rgba(244, 241, 232, 0.62);
     --border-color: rgba(244, 241, 232, 0.18);
     --card-bg: rgba(244, 241, 232, 0.05);
-    --underline-color: rgba(244, 241, 232, 0.5);
+    --underline-color: rgba(244, 241, 232, 0.34);
     --underline-color-hover: #f4f1e8;
     --selection-bg: #f4f1e8;
     --selection-fg: #0d3b2e;
@@ -76,7 +76,7 @@
     --text-muted: rgba(17, 17, 17, 0.58);
     --border-color: rgba(17, 17, 17, 0.18);
     --card-bg: rgba(17, 17, 17, 0.05);
-    --underline-color: rgba(17, 17, 17, 0.45);
+    --underline-color: rgba(17, 17, 17, 0.3);
     --underline-color-hover: #111111;
     --selection-bg: #111111;
     --selection-fg: #f7a8c8;
@@ -88,7 +88,7 @@
     --text-muted: rgba(17, 17, 17, 0.58);
     --border-color: rgba(17, 17, 17, 0.18);
     --card-bg: rgba(17, 17, 17, 0.05);
-    --underline-color: rgba(17, 17, 17, 0.45);
+    --underline-color: rgba(17, 17, 17, 0.3);
     --underline-color-hover: #111111;
     --selection-bg: #111111;
     --selection-fg: #f5c518;
@@ -100,7 +100,7 @@
     --text-muted: rgba(255, 255, 255, 0.72);
     --border-color: rgba(255, 255, 255, 0.24);
     --card-bg: rgba(255, 255, 255, 0.07);
-    --underline-color: rgba(255, 255, 255, 0.58);
+    --underline-color: rgba(255, 255, 255, 0.38);
     --underline-color-hover: #ffffff;
     --selection-bg: #ffffff;
     --selection-fg: #e84a1b;
@@ -130,9 +130,6 @@
   body.index-body {
     min-height: 100vh;
     min-height: 100dvh;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
     margin: 0 !important;
   }
 
