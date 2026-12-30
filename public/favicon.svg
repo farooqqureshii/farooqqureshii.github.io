@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <style>
-    path {
-      fill: #111111;
-    }
-    @media (prefers-color-scheme: dark) {
-      path {
-        fill: #f4f4f5;
-      }
-    }
-  </style>
-  <path d="M 192 0 C 227.346 0 256 28.654 256 64 C 256 99.346 227.346 128 192 128 C 227.346 128 256 156.654 256 192 C 256 227.346 227.346 256 192 256 C 156.654 256 128 227.346 128 192 C 128 227.346 99.346 256 64 256 C 28.654 256 0 227.346 0 192 C 0 156.654 28.654 128 64 128 C 28.654 128 0 99.346 0 64 C 0 28.654 28.654 0 64 0 C 99.346 0 128 28.654 128 64 C 128 28.654 156.654 0 192 0 Z M 128 100 C 112.536 100 100 112.536 100 128 C 100 143.464 112.536 156 128 156 C 143.464 156 156 143.464 156 128 C 156 112.536 143.464 100 128 100 Z" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- Row 1 -->
+  <rect x="0" y="0" width="80" height="80" fill="#1b3b4b" />
+  <rect x="80" y="0" width="80" height="80" fill="#1648ff" />
+  <rect x="160" y="0" width="80" height="80" fill="#f5c518" />
+  <!-- Row 2 -->
+  <rect x="0" y="80" width="80" height="80" fill="#f7a8c8" />
+  <rect x="80" y="80" width="80" height="80" fill="#e84a1b" />
+  <rect x="160" y="80" width="80" height="80" fill="#0d3b2e" />
+  <!-- Row 3 -->
+  <rect x="0" y="160" width="80" height="80" fill="#7c9866" />
+  <rect x="80" y="160" width="80" height="80" fill="#f2ede4" />
+  <rect x="160" y="160" width="80" height="80" fill="#111111" />
 </svg>
